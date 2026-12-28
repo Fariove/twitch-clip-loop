@@ -1,0 +1,51 @@
+name: Loop Twitch Clips
+
+on:
+  workflow_dispatch:
+    inputs:
+      clips:
+        description: 'Clip URLs (one per line)'
+        required: true
+        type: string
+      duration:
+        description: 'Total duration, minutes'
+        required: false
+        default: '10'
+        type: string
+      interval:
+        description: 'Seconds per clip'
+        required: false
+        default: '15'
+        type: string
+      order:
+        description: 'Order: sequential | shuffle'
+        required: false
+        default: 'sequential'
+        type: choice
+        options:
+          - sequential
+          - shuffle
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Playwright + Chromium
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Run clip loop
+        env:
+          CLIPS: ${{ inputs.clips }}
+          DURATION_MIN: ${{ inputs.duration }}
+          INTERVAL_SEC: ${{ inputs.interval }}
+          ORDER: ${{ inputs.order }}
+        run: python loop.py
