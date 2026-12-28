@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       clips:
-        description: 'Clip URLs (one per line)'
+        description: 'Clip URLs (one per line or space-separated)'
         required: true
         type: string
       duration:
@@ -13,9 +13,9 @@ on:
         default: '10'
         type: string
       interval:
-        description: 'Seconds per clip'
+        description: 'Seconds of playback per clip (after it starts playing)'
         required: false
-        default: '15'
+        default: '3'
         type: string
       order:
         description: 'Order: sequential | shuffle'
